@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>财经晚盘复盘 | 2026年12月08日</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, sans-serif; background: #f5f6fa; color: #333; padding: 16px; }
+  .container { max-width: 800px; margin: 0 auto; }
+  .header { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: #fff; padding: 28px 24px; border-radius: 14px; margin-bottom: 18px; text-align: center; }
+  .header h1 { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+  .header .date { font-size: 13px; opacity: 0.7; }
+  .section { background: #fff; border-radius: 14px; padding: 22px; margin-bottom: 16px; box-shadow: 0 1px 6px rgba(0,0,0,0.05); }
+  .section h2 { font-size: 16px; font-weight: 700; color: #1a1a2e; margin-bottom: 16px; padding-left: 12px; border-left: 3px solid #e74c3c; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .card { background: #f8f9fc; border-radius: 10px; padding: 16px 12px; text-align: center; }
+  .card .label { font-size: 11px; color: #999; margin-bottom: 6px; }
+  .card .value { font-size: 19px; font-weight: 700; color: #1a1a2e; }
+  .card .change { font-size: 13px; font-weight: 600; margin-top: 4px; }
+  .card .vol { font-size: 11px; color: #aaa; margin-top: 3px; }
+  .chart-box { width: 100%; height: 380px; margin-top: 16px; }
+  .commodity-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .commodity-item { text-align: center; padding: 12px 8px; background: #f8f9fc; border-radius: 10px; }
+  .commodity-item .name { font-size: 11px; color: #999; }
+  .commodity-item .val { font-size: 16px; font-weight: 700; color: #1a1a2e; margin-top: 4px; }
+  .commodity-item .chg { font-size: 12px; font-weight: 600; margin-top: 3px; }
+  .status-tag { display: inline-block; padding: 2px 10px; border-radius: 4px; font-size: 11px; margin-left: 8px; }
+  .status-open { background: #e74c3c; color: #fff; }
+  .status-pre { background: #f39c12; color: #fff; }
+  .up { color: #e74c3c; } .down { color: #27ae60; }
+  .footer { text-align: center; color: #bbb; font-size: 11px; margin-top: 24px; padding-bottom: 20px; }
+  .news-item { padding: 8px 0; border-bottom: 1px solid #eee; font-size: 13px; line-height: 1.6; color: #444; }
+  .news-item:last-child { border-bottom: none; }
+  .news-time { font-size: 11px; color: #aaa; margin-right: 8px; font-family: monospace; }
+  .news-tag { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 10px; margin-right: 6px; background: #eef1f7; color: #666; }
+  .news-empty { text-align: center; color: #999; font-size: 13px; padding: 16px 0; }
+  @media (max-width: 600px) { .cards { grid-template-columns: 1fr; } .commodity-row { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>财经晚盘复盘</h1>
+    <div class="date">2026年12月08日 周二</div>
+  </div>
+
+  <div class="section">
+    <h2>亚太股市收盘</h2>
+    <div class="cards">
+      <div class="card"><div class="label">上证指数</div><div class="value">3,639.59</div><div class="change up">+1.08%</div><div class="vol">34.15亿</div></div>
+      <div class="card"><div class="label">深证成指</div><div class="value">10,768.18</div><div class="change up">+1.59%</div></div>
+      <div class="card"><div class="label">创业板指</div><div class="value">2,335.84</div><div class="change up">+1.58%</div></div>
+    </div>
+    <div class="cards" style="margin-top:12px;">
+      <div class="card"><div class="label">恒生指数</div><div class="value">22,552.78</div><div class="change up">+0.90%</div></div>
+      <div class="card"><div class="label">恒生科技</div><div class="value">3,548.75</div><div class="change up">+1.33%</div></div>
+      <div class="card"><div class="label">日经225</div><div class="value">60,012.33</div><div class="change up">+0.65%</div></div>
+    </div>
+    <div class="cards" style="margin-top:12px; grid-template-columns: 1fr 1fr;">
+      <div class="card"><div class="label">韩国KOSPI</div><div class="value">5,328.41</div><div class="change up">+2.00%</div></div>
+    </div>
+    <div id="asiaChart" class="chart-box"></div>
+  </div>
+
+  <div class="section">
+    <h2>美股开盘速递 <span class="status-tag status-pre">尚未开盘</span></h2>
+    <div class="cards">
+      <div class="card">
+        <div class="label">道琼斯工业指数</div>
+        <div class="value">50,420.61</div>
+        <div class="change down">-0.67%</div>
+      </div>
+      <div class="card">
+        <div class="label">纳斯达克综合指数</div>
+        <div class="value">23,826.04</div>
+        <div class="change down">-1.49%</div>
+      </div>
+      <div class="card">
+        <div class="label">标普500指数</div>
+        <div class="value">7,222.54</div>
+        <div class="change down">-1.02%</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>大宗商品与外汇</h2>
+    <div class="commodity-row">
+      <div class="commodity-item"><div class="name">COMEX黄金</div><div class="val">$3,807.80</div><div class="chg up">+0.61%</div></div>
+      <div class="commodity-item"><div class="name">WTI原油</div><div class="val">$82.09</div><div class="chg up">+0.61%</div></div>
+      <div class="commodity-item"><div class="name">美元人民币</div><div class="val">6.66</div><div class="chg down">-0.14%</div></div>
+      <div class="commodity-item"><div class="name">美元指数</div><div class="val">104.77</div><div class="chg up">+0.13%</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>宏观要闻与政策动态</h2>
+    <div class="news-item">
+        <span class="news-time">18:36</span>
+        <span class="news-tag">东方财富</span>
+        三星新材：关停控股子公司国华金泰光伏玻璃部分生产线
+      </div>
+<div class="news-item">
+        <span class="news-time">18:32</span>
+        <span class="news-tag">东方财富</span>
+        卡塔尔谴责其液化天然气运输船遭袭
+      </div>
+<div class="news-item">
+        <span class="news-time">18:26</span>
+        <span class="news-tag">东方财富</span>
+        多地政策引导住房品质提升 “好房子”建设新一轮周期开启
+      </div>
+<div class="news-item">
+        <span class="news-time">18:24</span>
+        <span class="news-tag">东方财富</span>
+        蓝思科技：收购巨腾国际全面现金要约已获国家发改委批准
+      </div>
+<div class="news-item">
+        <span class="news-time">18:10</span>
+        <span class="news-tag">东方财富</span>
+        国内首个智驾险落地 首批覆盖小米、理想等八家车企
+      </div>
+<div class="news-item">
+        <span class="news-time">18:10</span>
+        <span class="news-tag">东方财富</span>
+        开尔新材：拟2.5亿元受让忆恒创源0.8929%股权
+      </div>
+<div class="news-item">
+        <span class="news-time">18:08</span>
+        <span class="news-tag">东方财富</span>
+        狂揽订单！跨代装备亮相！航发概念股梳理
+      </div>
+<div class="news-item">
+        <span class="news-time">18:01</span>
+        <span class="news-tag">东方财富</span>
+        广东省人大常委会原委员、财政经济委原副主任委员何宁卡被开除党籍
+      </div>
+  </div>
+
+  <div class="footer">
+    由「财经秘书-晚盘复盘」自动生成 | 数据源：Yahoo Finance / 财联社 / 东方财富<br>
+    数据仅供参考，不构成投资建议
+  </div>
+</div>
+
+<script>
+(function() {
+  var chart = echarts.init(document.getElementById('asiaChart'));
+  var option = {
+    tooltip: { trigger: 'axis', formatter: '{b}: {c}%' },
+    grid: { left: 100, right: 50, top: 16, bottom: 16 },
+    xAxis: { type: 'value', unit: '%', axisLabel: { formatter: '{value}%' } },
+    yAxis: { type: 'category',
+      data: ['韩国KOSPI', '日经225', '恒生科技', '恒生指数', '创业板指', '深证成指', '上证指数'],
+      axisLabel: { fontSize: 11, color: '#333' } },
+    series: [{
+      type: 'bar',
+      data: [
+        { value: 2.0, itemStyle: { color: '#e74c3c' } },
+        { value: 0.65, itemStyle: { color: '#e74c3c' } },
+        { value: 1.33, itemStyle: { color: '#e74c3c' } },
+        { value: 0.9, itemStyle: { color: '#e74c3c' } },
+        { value: 1.58, itemStyle: { color: '#e74c3c' } },
+        { value: 1.59, itemStyle: { color: '#e74c3c' } },
+        { value: 1.08, itemStyle: { color: '#e74c3c' } }
+      ],
+      barWidth: 18,
+      label: { show: true, position: 'right', formatter: '{c}%', fontSize: 11 }
+    }]
+  };
+  chart.setOption(option);
+  window.addEventListener('resize', function() { chart.resize(); });
+})();
+</script>
+</body>
+</html>
